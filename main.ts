@@ -26,6 +26,10 @@ if (terminators.length !== 1 || !/[.!?]$/.test(LINE)) {
     `entry must be exactly one sentence, found ${terminators.length} sentence terminator(s)`,
   );
 }
+// Clean line: no leading/trailing or double spaces.
+if (LINE !== LINE.trim() || LINE.includes("  ")) {
+  throw new Error("entry must not have leading/trailing or double spaces");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
